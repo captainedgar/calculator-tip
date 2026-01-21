@@ -6,5 +6,11 @@ export type menuItem ={
     category: string
 } 
 
+export type OrderState = {
+  order: OrderItem[]
+  tip: number
+}
+
+
 export type OrderItem = menuItem
 export type currencyAmount = menuItem

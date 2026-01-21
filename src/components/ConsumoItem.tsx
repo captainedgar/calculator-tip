@@ -1,12 +1,14 @@
+import type { Dispatch } from "react"
 import { formatCurrency } from "../helpers"
-import type { menuItem, OrderItem } from "../types"
+import type { OrderItem } from "../types"
+import type { OrderActions } from "../reducers/order-reducer"
 
 type OrderProps = {
 order : OrderItem[],
-removeItem :  (id: menuItem['id']) => void 
+dispatch: Dispatch<OrderActions>
 }
 
-const ConsumoItem = ({order, removeItem} : OrderProps) => {
+const ConsumoItem = ({order, dispatch} : OrderProps) => {
   return (
     <>
     <div className="border border-dashed border-slate-300 p-5 rounded-lg space-y-10">
@@ -21,7 +23,7 @@ const ConsumoItem = ({order, removeItem} : OrderProps) => {
               <p className="font-bold">Cantidad: {item.quantity} - {formatCurrency(item.quantity * item.price)}</p>
       </div>
           <button className="bg-red-500 h-8 w-8   rounded-full font-bold text-white"
-          onClick={()=> removeItem(item.id)}
+          onClick={()=>   dispatch({type: 'remove-item', payload: {id: item.id}})}
           >
             
             X

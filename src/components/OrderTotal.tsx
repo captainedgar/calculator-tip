@@ -1,14 +1,15 @@
 import { useMemo } from "react"
 import type { OrderItem } from "../types"
 import { formatCurrency } from "../helpers"
+import type { OrderActions } from "../reducers/order-reducer"
 
 type orderProps = {
     order : OrderItem[],
     tip : number,
-    placeOrder: () => void
+    dispatch: React.Dispatch< OrderActions>
 }
 
-const OrderTotal = ({order, tip, placeOrder }: orderProps) => {
+const OrderTotal = ({order, tip, dispatch }: orderProps) => {
      
   const  subTotal = useMemo(() =>
     order.reduce((total, item) => total + (item.price * item.quantity), 0)
@@ -39,7 +40,7 @@ const OrderTotal = ({order, tip, placeOrder }: orderProps) => {
     <button className="w-full bg-black p-3 uppercase text-white font-bold mt-10 
     disabled:opacity-10"
     disabled={amountTotal === 0  }
-    onClick={placeOrder}
+    onClick={()=> dispatch({type: 'place-order'})}
     >
         Guardar Orden
     </button>

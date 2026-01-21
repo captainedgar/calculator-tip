@@ -1,9 +1,10 @@
 import MenuItem from "./components/MenuItem.js"
 import {menuItems} from "./data/db"
-import useOrder from "./hooks/useOrder"
 import ConsumoItem from './components/ConsumoItem.js'
 import OrderTotal from "./components/OrderTotal.js"
 import TipPercentage from "./components/TipPercentage.js"
+import { useReducer } from "react"
+import { initialState, orderReducer } from "./reducers/order-reducer.js"
 
 
 
@@ -11,7 +12,9 @@ import TipPercentage from "./components/TipPercentage.js"
 
 function App() {
   
-  const { order, addItem, removeItem, tip, setTip, placeOrder } = useOrder()
+
+
+  const [ state, dispatch] = useReducer(orderReducer, initialState)
 
 
   return (
@@ -32,7 +35,7 @@ function App() {
        {menuItems.map(item =>(
         <MenuItem
          item={item}
-         addItem={addItem}
+         dispatch = {dispatch}
         key={item.id}
 
         
@@ -47,25 +50,25 @@ function App() {
      
       
     
-{order.length > 0 ?(
+{state.order.length > 0 ?(
 <>
   <ConsumoItem 
-      order={order}
-      removeItem={ removeItem}
+      order={state.order}
+     dispatch={dispatch}
       />
 
       <TipPercentage
       
-        setTip = {setTip}
-        tip ={tip}
+      dispatch={dispatch}
+        tip ={state.tip}
        
       />
        
 
        <OrderTotal
-       order={order}
-       tip={tip}
-       placeOrder={placeOrder}
+       order={state.order}
+       tip={state.tip}
+       dispatch = {dispatch}
        />
 </>
       
